@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <title>Les Produits</title>
+  <style>
+    body { font-family: 'DM Sans', sans-serif; background-color: #f8f9fa; }
+    h1, h2, .card-title { font-family: 'Playfair Display', serif; }
+    .btn-add-product { background: linear-gradient(135deg, #007bff, #0056d2); }
+    .price-badge { background-color: #d1fae5; color: #065f46; }
+    .header-banner { background: linear-gradient(135deg, #95a754, #6d8040); }
+    .card { border-color: #ffe3c7; background-color: #fff7ed; }
+    .card img { height: 160px; object-fit: cover; }
+    .search-input:focus { border-color: #95a754; box-shadow: 0 0 0 0.2rem rgba(149,167,84,.25); }
+    #productForm { background-color: #f9fafb; }
+  </style>
+</head>
+<nav class="navbar navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">ouslam's hustle</a>
+  </div>
+</nav>
+
+<body class="py-5 px-3">
+
+  <div class="container bg-white rounded-4 shadow-sm p-4 p-md-5 mb-5" style="max-width:1100px;">
+
+
+    <div class="header-banner text-white text-center rounded-3 py-3 px-4 mb-4">
+      <h1 class="fs-4 mb-0">Ajouter un nouveau produit</h1>
+    </div>
+
+  
+    <div class="mb-4">
+      <input type="search" id="searchInput" class="form-control form-control-lg rounded-3 search-input"
+             placeholder=" Rechercher un produit...">
+    </div>
+
+
+    <form id="productForm" class="border rounded-3 p-4 mb-4" novalidate>
+      <div class="row g-3">
+        <div class="col-12 col-md-4">
+          <label for="productName" class="form-label fw-semibold small text-secondary text-uppercase">Nom du produit</label>
+          <input type="text" class="form-control rounded-3" id="productName" placeholder="Ex: Tarte aux fruits" required>
+        </div>
+        <div class="col-12 col-md-4">
+          <label for="prod" class="form-label fw-semibold small text-secondary text-uppercase">Prix (DH)</label>
+          <input type="number" class="form-control rounded-3" id="prod" placeholder="Ex: 45" min="0" required>
+        </div>
+        <div class="col-12 col-md-4">
+          <label for="image" class="form-label fw-semibold small text-secondary text-uppercase">Image du produit</label>
+          <input type="file" class="form-control rounded-3" id="image" accept="image/*" required>
+        </div>
+        <div class="col-12">
+          <label for="Descri" class="form-label fw-semibold small text-secondary text-uppercase">Description</label>
+          <textarea class="form-control rounded-3" id="Descri" rows="3" placeholder="Décrivez le produit..." required></textarea>
+        </div>
+        <div class="col-12 text-center">
+          <button type="button" id="AjouterProd" onclick="ajouter()"
+                  class="btn btn-add-product btn-primary fw-semibold px-5 py-2 rounded-3">
+            Ajouter le produit
+          </button>
+        </div>
+      </div>
+    </form>
+
+
+    <div class="header-banner text-white text-center rounded-3 py-3 px-4 mb-4">
+      <h1 class="fs-4 mb-0"> Liste des produits</h1>
+    </div>
+
+
+    <p id="emptyMsg" class="text-center text-secondary py-4 d-none">Aucun produit trouvé.</p>
+
+ 
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3" id="Cards"></div>
+  </div>
+
+  <script src="index.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
